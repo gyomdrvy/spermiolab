@@ -885,6 +885,10 @@
       const examTotal = Object.values(examResults).reduce((a,b)=>a+b,0);
       const examFinished = steps.every(k => examResults[k] !== undefined);
       useEffect(() => {
+        window.appUpdateBlocker = () => examStarted && (!examEndedAt || sending) ? 'Termine l’examen ou attends la fin de l’envoi avant de mettre à jour.' : '';
+        return () => { delete window.appUpdateBlocker; };
+      }, [examStarted, examEndedAt, sending]);
+      useEffect(() => {
         if (!examStarted || examEndedAt || !examStartedAt) return;
         const update = () => setElapsedSeconds(Math.floor((Date.now() - examStartedAt) / 1000));
         update();
@@ -1020,5 +1024,5 @@
 
     ReactDOM.createRoot(document.getElementById('root')).render(<App />);
   </script>
-</body>
+<script defer src="./app-update.js" data-static-update></script></body>
 </html>
